@@ -1,0 +1,66 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.RegisterCLBModel
+@{
+    ViewData["Title"] = "Đăng ký gia nhập Câu lạc bộ";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white text-center py-4">
+            <h3 class="mb-1 fw-bold"><i class="bi bi-pencil-square"></i> ĐƠN ĐĂNG KÝ GIA NHẬP CLB</h3>
+            <p class="mb-0 text-white-50 fs-6">Hãy điền thông tin của bạn để Ban chủ nhiệm xét duyệt</p>
+        </div>
+        <div class="card-body p-4">
+
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div class="alert alert-success shadow-sm" role="alert">
+                    <i class="bi bi-check-circle-fill"></i> @Model.SuccessMessage
+                    <div class="mt-2">
+                        <a href="/Login" class="btn btn-sm btn-primary fw-bold">Quay lại Đăng nhập</a>
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger shadow-sm" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i> @Model.ErrorMessage
+                </div>
+            }
+
+            @if (string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Họ và Tên (*)</label>
+                        <input type="text" class="form-control" placeholder="Nhập đầy đủ họ tên..." asp-for="HoTen" required />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold text-secondary">Mã số Sinh viên (*)</label>
+                            <input type="text" class="form-control" placeholder="Ví dụ: 20123456" asp-for="MSSV" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold text-secondary">Lớp sinh hoạt (*)</label>
+                            <input type="text" class="form-control" placeholder="Ví dụ: CCQ2211A" asp-for="Class" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Lý do muốn tham gia CLB / Tài năng đặc biệt</label>
+                        <textarea class="form-control" rows="4" placeholder="Chia sẻ một chút về bản thân bạn hoặc mong muốn khi vào CLB..." asp-for="LyDo"></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm">
+                            <i class="bi bi-send-fill"></i> Gửi Đơn Đăng Ký
+                        </button>
+                        <a href="/Login" class="btn btn-outline-secondary text-center">Quay lại trang Đăng nhập</a>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

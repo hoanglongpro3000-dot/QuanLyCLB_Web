@@ -1,0 +1,86 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.MembersModel
+@{
+    ViewData["Title"] = "Quản lý thành viên";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold"><i class="bi bi-people-fill"></i> DANH SÁCH THÀNH VIÊN CÂU LẠC BỘ</h2>
+        <a href="/AddMember" class="btn btn-success fw-bold shadow-sm">
+            <i class="bi bi-plus-circle"></i> Thêm Thành Viên Mới
+        </a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-primary text-white text-nowrap">
+                        <tr>
+                            <th class="ps-3 text-center">ID</th>
+                            <th>Họ và Tên</th>
+                            <th>MSSV</th>
+                            <th>Lớp</th>
+                            <th>Email</th>
+                            <th>Số điện thoại</th>
+                            <th>Tên Tài Khoản</th>
+                            <th>Chức vụ CLB</th>
+                            <th class="pe-3 text-center" style="width: 150px;">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DsthachVien != null && Model.DsthachVien.Rows.Count > 0)
+                        {
+                            foreach (System.Data.DataRow row in Model.DsthachVien.Rows)
+                            {
+                                <tr>
+                                    <td class="ps-3 text-center fw-bold text-secondary">@row["IDThanhVien"]</td>
+                                    <td class="text-success fw-bold">@row["HoTen"]</td>
+                                    <td class="fw-bold text-dark">@row["MSSV"]</td>
+                                    <td><span class="badge bg-secondary px-2 py-1.5">@row["Class"]</span></td>
+                                    <td>@row["Email"]</td>
+                                    <td>@row["SDT"]</td>
+                                    <td><span class="badge bg-dark px-2 py-1.5">@row["Username"]</span></td>
+                                    <td>
+                                        @if (row["Role"]?.ToString() == "Chủ nhiệm")
+                                        {
+                                            <span class="badge bg-danger">Chủ nhiệm</span>
+                                        }
+                                        else if (row["Role"]?.ToString() == "Thủ quỹ")
+                                        {
+                                            <span class="badge bg-warning text-dark">Thủ quỹ</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-info text-dark">Thành viên</span>
+                                        }
+                                    </td>
+                                    <td class="pe-3 text-center">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a href="/EditMember?id=@row["IDThanhVien"]" class="btn btn-outline-primary" title="Sửa thông tin">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            <a href="/DeleteMember?id=@row["IDThanhVien"]" class="btn btn-outline-danger" title="Xóa thành viên" onclick="return confirm('Bạn có chắc chắn muốn xóa thành viên này và tài khoản liên quan không?');">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="9" class="text-center text-muted p-5 fs-5">
+                                    <i class="bi bi-inbox text-secondary d-block mb-2 fs-2"></i>
+                                    Chưa có thành viên nào trong hệ thống dữ liệu SQL.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

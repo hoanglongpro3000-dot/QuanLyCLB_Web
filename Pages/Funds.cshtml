@@ -1,0 +1,70 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.FundsModel
+@{
+    ViewData["Title"] = "Quản lý quỹ câu lạc bộ";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-warning fw-bold text-dark"><i class="bi bi-wallet2"></i> QUẢN LÝ ĐỢT THU QUỸ CLB</h2>
+        <a href="/AddFund" class="btn btn-warning fw-bold shadow-sm">
+            <i class="bi bi-plus-circle-fill"></i> Tạo Đợt Thu Mới
+        </a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-warning text-dark text-nowrap">
+                        <tr>
+                            <th class="ps-3 text-center">Mã Đợt</th>
+                            <th>Tên Đợt Thu Quỹ</th>
+                            <th>Mức Phí / Thành Viên</th>
+                            <th>Hạn Nộp Phí</th>
+                            <th>Ngày Tạo Đợt</th>
+                            <th class="pe-3 text-center" style="width: 200px;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DsDotThu != null && Model.DsDotThu.Rows.Count > 0)
+                        {
+                            foreach (System.Data.DataRow row in Model.DsDotThu.Rows)
+                            {
+                                <tr>
+                                    <td class="ps-3 text-center fw-bold text-secondary">@row["MaDot"]</td>
+                                    <td class="fw-bold text-primary">@row["TenDot"]</td>
+                                    <td class="fw-bold text-danger">
+                                        @string.Format("{0:N0}", row["MucPhi"]) VNĐ
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-outline-dark text-dark border border-dark">
+                                            @Convert.ToDateTime(row["HanNop"]).ToString("dd/MM/yyyy")
+                                        </span>
+                                    </td>
+                                    <td class="text-muted">
+                                        @Convert.ToDateTime(row["NgayTao"]).ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+                                    <td class="pe-3 text-center">
+                                        <a href="/FundDetails?maDot=@row["MaDot"]" class="btn btn-sm btn-info fw-bold text-dark">
+                                            <i class="bi bi-eye"></i> Theo dõi đóng phí
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted p-5 fs-5">
+                                    <i class="bi bi-cash-coin text-secondary d-block mb-2 fs-2"></i>
+                                    Chưa có đợt thu quỹ nào được tạo dưới Database.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

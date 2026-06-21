@@ -1,0 +1,71 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.MeetingsModel
+@{
+    ViewData["Title"] = "Lịch họp Câu lạc bộ";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-success fw-bold text-dark"><i class="bi bi-calendar-event-fill text-success"></i> QUẢN LÝ LỊCH HỌP CLB</h2>
+        <a href="/AddMeeting" class="btn btn-success fw-bold shadow-sm">
+            <i class="bi bi-plus-circle-fill"></i> Tạo Lịch Họp Mới
+        </a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-success text-dark">
+                        <tr>
+                            <th class="ps-3 text-center">Mã</th>
+                            <th>Tiêu Đề Cuộc Họp</th>
+                            <th>Thời Gian Diễn Ra</th>
+                            <th>Địa Điểm / Phòng</th>
+                            <th>Nội Dung Tóm Tắt</th>
+                            <th class="pe-3 text-center" style="width: 180px;">Điểm danh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DsLichHop != null && Model.DsLichHop.Rows.Count > 0)
+                        {
+                            foreach (System.Data.DataRow row in Model.DsLichHop.Rows)
+                            {
+                                <tr>
+                                    <td class="ps-3 text-center fw-bold text-secondary">@row["IDHop"]</td>
+                                    <td class="fw-bold text-success">@row["TieuDe"]</td>
+                                    <td class="fw-bold">
+                                        <i class="bi bi-clock-history text-muted"></i>
+                                        @Convert.ToDateTime(row["Time"]).ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border border-secondary">
+                                            <i class="bi bi-geo-alt-fill text-danger"></i> @row["Address"]
+                                        </span>
+                                    </td>
+                                    <td class="text-muted text-truncate" style="max-width: 250px;">
+                                        @row["Description"]
+                                    </td>
+                                    <td class="pe-3 text-center">
+                                        <a href="/Attendance?idHop=@row["IDHop"]" class="btn btn-sm btn-outline-success fw-bold">
+                                            <i class="bi bi-person-check-fill"></i> Điểm danh
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted p-5 fs-5">
+                                    <i class="bi bi-calendar-x text-secondary d-block mb-2 fs-2"></i>
+                                    Chưa có lịch họp nào được lên lịch.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

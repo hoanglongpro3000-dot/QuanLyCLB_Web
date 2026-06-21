@@ -1,0 +1,53 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.AddFundModel
+@{
+    ViewData["Title"] = "Tạo đợt thu quỹ mới";
+}
+
+<div class="container mt-5" style="max-width: 650px;">
+    <div class="card shadow border-0 rounded-3">
+        <div class="card-header bg-warning text-dark py-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-wallet-fill"></i> THÊM ĐỢT THU QUỸ CÂU LẠC BỘ</h5>
+        </div>
+        <div class="card-body p-4">
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i> @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Tên đợt thu quỹ (*)</label>
+                    <input type="text" class="form-control form-control-lg fs-6"
+                           placeholder="Ví dụ: Quỹ hoạt động Hè 2026, Phí đồng phục..." asp-for="TenDot" required />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold text-secondary">Mức phí thu / thành viên (VNĐ) (*)</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control text-danger fw-bold"
+                                   placeholder="0" min="1000" step="1000" asp-for="MucPhi" required />
+                            <span class="input-group-text fw-bold">đ</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold text-secondary">Hạn cuối nộp phí (*)</label>
+                        <input type="date" class="form-control" asp-for="HanNop" required />
+                    </div>
+                </div>
+
+                <div class="text-end mt-4 border-top pt-3">
+                    <a href="/Funds" class="btn btn-outline-secondary px-4 me-2">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-warning fw-bold px-4 text-dark shadow-sm">
+                        <i class="bi bi-check-circle-fill"></i> Khởi Tạo Đợt Thu
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

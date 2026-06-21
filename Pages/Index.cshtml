@@ -1,0 +1,51 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Trang chủ - Quản lý CLB";
+}
+
+<div class="container mt-4">
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm border-start border-primary border-5">
+        <div class="container-fluid py-2">
+            <h1 class="display-5 fw-bold text-primary"><i class="bi bi-shield-check"></i> HỆ THỐNG QUẢN LÝ CÂU LẠC BỘ</h1>
+            <p class="col-md-10 fs-5 text-muted mt-3">
+                Chào mừng bạn đã quay trở lại hệ thống. Bạn đang đăng nhập với tư cách là
+                <span class="badge bg-dark px-3 py-2">@HttpContext.Session.GetString("UserRole")</span>.
+                Hãy sử dụng thanh menu điều hướng phía trên để thực hiện các nghiệp vụ quản trị CLB.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <div class="fs-1 text-primary mb-3"><i class="bi bi-people-fill"></i></div>
+                    <h5 class="card-title fw-bold">Thành Viên CLB</h5>
+                    <p class="card-text text-muted small">Xem danh sách, quản lý hồ sơ, thêm mới hoặc chỉnh sửa thông tin thành viên.</p>
+                    <a href="/Members" class="btn btn-sm btn-outline-primary fw-bold mt-2">Truy cập phân hệ</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <div class="fs-1 text-success mb-3"><i class="bi bi-wallet2"></i></div>
+                    <h5 class="card-title fw-bold">Tài Chính & Quỹ</h5>
+                    <p class="card-text text-muted small">Theo dõi các đợt đóng quỹ, đóng tiền thời gian thực và quản lý sổ thu chi của CLB.</p>
+                    <a href="/Funds" class="btn btn-sm btn-outline-success fw-bold mt-2">Truy cập phân hệ</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <div class="fs-1 text-danger mb-3"><i class="bi bi-calendar-check-fill"></i></div>
+                    <h5 class="card-title fw-bold">Lịch Họp & Điểm Danh</h5>
+                    <p class="card-text text-muted small">Lên kế hoạch các buổi họp ban chấp hành, tiến hành điểm danh sự có mặt của thành viên.</p>
+                    <a href="/Meetings" class="btn btn-sm btn-outline-danger fw-bold mt-2">Truy cập phân hệ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

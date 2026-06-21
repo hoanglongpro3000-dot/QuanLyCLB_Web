@@ -1,0 +1,73 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.AddMemberModel
+@{
+    ViewData["Title"] = "Thêm thành viên";
+}
+
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0"><i class="bi bi-person-plus-fill"></i> THÊM THÀNH VIÊN MỚI VÀO CLB</h4>
+        </div>
+        <div class="card-body">
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">@Model.ErrorMessage</div>
+            }
+
+            <form method="post">
+                <h5 class="text-secondary border-bottom pb-2">1. Thông tin tài khoản đăng nhập</h5>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Tài khoản (*)</label>
+                        <input type="text" class="form-control" asp-for="Username" placeholder="Nhập username...">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Mật khẩu (*)</label>
+                        <input type="password" class="form-control" asp-for="Password" placeholder="Nhập mật khẩu...">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Chức vụ trong CLB</label>
+                        <select class="form-select" asp-for="Role">
+                            <option value="Thành viên">Thành viên</option>
+                            <option value="Thủ quỹ">Thủ quỹ</option>
+                            <option value="Chủ nhiệm">Chủ nhiệm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h5 class="text-secondary border-bottom pb-2 mt-4">2. Lý lịch cá nhân thành viên</h5>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Họ và Tên (*)</label>
+                        <input type="text" class="form-control" asp-for="HoTen" placeholder="Nguyễn Văn A...">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Mã số sinh viên (*)</label>
+                        <input type="text" class="form-control" asp-for="MSSV" placeholder="Nhập MSSV...">
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label">Lớp</label>
+                        <input type="text" class="form-control" asp-for="Class" placeholder="Ví dụ: CNPM01...">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" asp-for="Email" placeholder="abc@gmail.com...">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Số điện thoại</label>
+                        <input type="text" class="form-control" asp-for="SDT" placeholder="090...">
+                    </div>
+                </div>
+
+                <div class="text-end border-top pt-3">
+                    <a href="/Members" class="btn btn-secondary me-2">Quay lại</a>
+                    <button type="submit" class="btn btn-success px-4">Lưu Thành Viên</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

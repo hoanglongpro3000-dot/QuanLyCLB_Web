@@ -1,0 +1,117 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.ManageExpensesModel
+@{
+    ViewData["Title"] = "Quản lý Tài chính - Thu Chi";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-dark fw-bold mb-0"><i class="bi bi-wallet2 text-primary"></i> SỔ THU CHI CLB</h2>
+        <a href="/Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-house"></i> Trang chủ</a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white border-0 shadow-sm p-3 rounded-3">
+                <small class="text-white-50 fw-bold uppercase">Tổng quỹ đã thu</small>
+                <h3 class="fw-bold mb-0">@Model.TongThu.ToString("N0") VNĐ</h3>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card bg-danger text-white border-0 shadow-sm p-3 rounded-3">
+                <small class="text-white-50 fw-bold uppercase">Tổng quỹ đã chi</small>
+                <h3 class="fw-bold mb-0">@Model.TongChi.ToString("N0") VNĐ</h3>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white border-0 shadow-sm p-3 rounded-3">
+                <small class="text-white-50 fw-bold uppercase">Số dư hiện tại</small>
+                <h3 class="fw-bold mb-0">@Model.SoDuHienTai.ToString("N0") VNĐ</h3>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success"><i class="bi bi-check-circle-fill"></i> @Model.SuccessMessage</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill"></i> @Model.ErrorMessage</div>
+    }
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 p-3">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-plus-circle text-danger"></i> Thêm Khoản Chi Mới</h5>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">Lý do / Nội dung chi (*)</label>
+                        <input type="text" class="form-control" placeholder="Ví dụ: Mua nước ngọt họp CLB..." asp-for="NoiDung" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">Số tiền chi (VNĐ) (*)</label>
+                        <input type="number" class="form-control" placeholder="Ví dụ: 150000" asp-for="SoTien" required />
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 fw-bold shadow-sm">
+                        <i class="bi bi-dash-circle"></i> Xác Nhận Chi Tiền
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white fw-bold"><i class="bi bi-clock-history"></i> Lịch Sử Giao Dịch Quỹ</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Thời gian</th>
+                                    <th>Loại</th>
+                                    <th>Nội dung / Lý do</th>
+                                    <th>Số tiền</th>
+                                    <th class="pe-3">Người thực hiện</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.DsGiaoDich != null && Model.DsGiaoDich.Rows.Count > 0)
+                                {
+                                    foreach (System.Data.DataRow row in Model.DsGiaoDich.Rows)
+                                    {
+                                        string type = row["GiaoDichType"].ToString();
+                                        <tr>
+                                            <td class="ps-3 small text-secondary">@Convert.ToDateTime(row["DateGiaoDich"]).ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>
+                                                @if (type == "Thu")
+                                                {
+                                                    <span class="badge bg-success-subtle text-success px-2 py-1 fw-bold">Thu</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger-subtle text-danger px-2 py-1 fw-bold">Chi</span>
+                                                }
+                                            </td>
+                                            <td class="fw-bold text-dark">@row["Description"]</td>
+                                            <td class="fw-bold @(type == "Thu" ? "text-success" : "text-danger")">
+                                                @(type == "Thu" ? "+" : "-")@Convert.ToDecimal(row["Amount"]).ToString("N0") đ
+                                            </td>
+                                            <td class="pe-3 text-muted small">@row["NguoiThucHien"]</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted p-4">Chưa có giao dịch thu chi nào được ghi nhận.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.AddMeetingModel
+@{
+    ViewData["Title"] = "Lên lịch họp mới";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow border-0 rounded-3">
+        <div class="card-header bg-success text-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-calendar-plus-fill"></i> THÊM LỊCH HỌP CÂU LẠC BỘ</h5>
+        </div>
+        <div class="card-body p-4">
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i> @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Tiêu đề buổi họp (*)</label>
+                    <input type="text" class="form-control" placeholder="Ví dụ: Họp sinh hoạt định kỳ tháng 7..." asp-for="TieuDe" required />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold text-secondary">Thời gian diễn ra (*)</label>
+                        <input type="datetime-local" class="form-control" asp-for="Time" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold text-secondary">Địa điểm / Phòng họp (*)</label>
+                        <input type="text" class="form-control" placeholder="Ví dụ: Phòng A.202, Quán Cafe..." asp-for="Address" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-secondary">Nội dung / Mô tả cuộc họp</label>
+                    <textarea class="form-control" rows="4" placeholder="Nhập tóm tắt nội dung cuộc họp hoặc tài liệu cần chuẩn bị..." asp-for="Description"></textarea>
+                </div>
+
+                <div class="text-end mt-4 border-top pt-3">
+                    <a href="/Meetings" class="btn btn-outline-secondary px-4 me-2">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-success fw-bold px-4 shadow-sm">
+                        <i class="bi bi-check-circle-fill"></i> Khởi Tạo Cuộc Họp
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

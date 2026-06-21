@@ -1,0 +1,83 @@
+﻿@page
+@model QuanLyCLB_Web.Pages.ManageApplicationsModel
+@{
+    ViewData["Title"] = "Duyệt thành viên mới";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold text-dark"><i class="bi bi-person-check"></i> XÉT DUYỆT ĐƠN GIA NHẬP</h2>
+        <a href="/Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-house"></i> Trang chủ</a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill"></i> @Model.SuccessMessage
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> @Model.ErrorMessage
+        </div>
+    }
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-primary text-dark">
+                        <tr>
+                            <th class="ps-3">Họ và Tên</th>
+                            <th>MSSV</th>
+                            <th>Lớp</th>
+                            <th>Lý do tham gia</th>
+                            <th>Ngày gửi đơn</th>
+                            <th class="pe-3 text-center" style="width: 200px;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.DsChoDuyet != null && Model.DsChoDuyet.Rows.Count > 0)
+                        {
+                            foreach (System.Data.DataRow row in Model.DsChoDuyet.Rows)
+                            {
+                                <tr>
+                                    <td class="ps-3 fw-bold text-dark">@row["HoTen"]</td>
+                                    <td class="fw-bold text-primary">@row["MSSV"]</td>
+                                    <td><span class="badge bg-secondary">@row["Class"]</span></td>
+                                    <td class="text-muted text-wrap" style="max-width: 300px;">@row["LyDo"]</td>
+                                    <td class="small text-secondary">@Convert.ToDateTime(row["NgayDangKy"]).ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="pe-3 text-center">
+                                        <form method="post" asp-page-handler="Approve" class="d-inline">
+                                            <input type="hidden" name="idDangKy" value="@row["IDDangKy"]" />
+                                            <input type="hidden" name="hoTen" value="@row["HoTen"]" />
+                                            <input type="hidden" name="mssv" value="@row["MSSV"]" />
+                                            <input type="hidden" name="classRoom" value="@row["Class"]" />
+                                            <button type="submit" class="btn btn-sm btn-success fw-bold me-1">Duyệt</button>
+                                        </form>
+
+                                        <form method="post" asp-page-handler="Reject" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn từ chối đơn này không?');">
+                                            <input type="hidden" name="idDangKy" value="@row["IDDangKy"]" />
+                                            <button type="submit" class="btn btn-sm btn-danger fw-bold">Từ chối</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted p-5 fs-5">
+                                    <i class="bi bi-inbox text-secondary d-block mb-2 fs-2"></i>
+                                    Hiện tại hòm đơn trống. Không có đơn đăng ký nào cần duyệt!
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
